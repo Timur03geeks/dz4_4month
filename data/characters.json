@@ -1,0 +1,20 @@
+[
+    {
+        "name": "Jotaro",
+        "age": 28,
+        "bio": "A powerful Stand user going on adventures with his team",
+        "image": "https://i.pinimg.com/564x/b6/c3/2b/b6c32bb46f99096c22b0e7af2e448ea7.jpg"
+    },
+    {
+        "name": "Heavy",
+        "age": 40,
+        "bio": "Mercenary from the blue/red teams",
+        "image": "https://dmarket.com/blog/how-to-play-heavy-in-tf2/heavy%20tf2_hu_612f406695daa689.webp"
+    },
+    {
+        "name": "Thragg",
+        "age": 1500,
+        "bio": "Emperor of the viltrumites",
+        "image": "https://avatarfiles.alphacoders.com/377/thumb-1920-377256.jpg"
+    }
+]

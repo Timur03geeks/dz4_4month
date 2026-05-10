@@ -72,39 +72,35 @@ resetBtn.addEventListener("click", () => {
   seconds = 0;
   timer = null;
   updateTime();
-})
+})         
 
 
-const tabs = document.querySelectorAll(".tab_content_item");
-const contents = document.querySelectorAll(".tab_content_items");
+const charactersList = document.querySelector(".characters-list");
+const xhr = new XMLHttpRequest();
+xhr.open("GET", "../data/characters.json");
+xhr.onload = () => {
 
-let currentTab = 0;
-
-function hideTabs() {
-    contents.forEach((item) => {
-        item.style.display = "none";
+    const characters = JSON.parse(xhr.response);
+    characters.forEach((character) => {
+        charactersList.innerHTML += `
+            <div class="character-card">
+                <div class="character-photo">
+                  <img src="${character.image}" alt="Load img failed">
+                </div>
+                <h2>${character.name}</h2>
+                <p>${character.age} years old</p>
+                <p>${character.bio}</p>
+            </div>
+        `;
     });
+};
+xhr.send();
 
-    tabs.forEach((item) => {
-        item.classList.remove("tab_content_item_active");
-    });
-}
 
-function showTab(index) {
-    hideTabs();
-
-    contents[index].style.display = "block";
-    tabs[index].classList.add("tab_content_item_active");
-}
-
-showTab(currentTab);
-
-setInterval(() => {
-    currentTab++;
-
-    if (currentTab >= tabs.length) {
-        currentTab = 0;
-    }
-
-    showTab(currentTab);
-}, 3000);
+const anyRequest = new XMLHttpRequest();
+anyRequest.open("GET", "../data/any.json");
+anyRequest.onload = () => {
+    const data = JSON.parse(anyRequest.response);
+    console.log(data);
+};
+anyRequest.send();
